@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Growth & Community Operations Proposal — Bankr Q2 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400;1,9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Bankr brand palette — from the actual site */
+    --bankr-navy: #111827;
+    --bankr-navy-soft: #1f2937;
+    --bankr-orange: #FF613D;
+    --bankr-orange-soft: rgba(255, 97, 61, 0.08);
+    --bankr-orange-border: rgba(255, 97, 61, 0.20);
+    --bankr-yellow: #FFE143;
+    --bankr-yellow-soft: rgba(255, 225, 67, 0.12);
+    --bankr-lavender: #c4b5fd;
+    --bankr-purple: #8b5cf6;
+    --bankr-purple-soft: rgba(139, 92, 246, 0.08);
+    --bankr-purple-border: rgba(139, 92, 246, 0.20);
+    --bankr-cream: #E9E5D0;
+
+    /* Backgrounds */
+    --bg-page: #ffffff;
+    --bg-hero: #c4b5fd;
+    --bg-section: #f9fafb;
+    --bg-card: #ffffff;
+
+    /* Borders */
+    --border-light: #e5e7eb;
+    --border-medium: #d1d5db;
+
+    /* Text */
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #9ca3af;
+
+    --radius: 12px;
+    --radius-lg: 16px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== HERO BANNER ===== */
+  .hero-banner {
+    background: var(--bg-hero);
+    padding: 48px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-banner::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 50%;
+    height: 140%;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-logo {
+    margin-bottom: 32px;
+  }
+
+  .hero-logo svg {
+    width: 56px;
+    height: auto;
+  }
+
+  .hero-title {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 800;
+    font-size: 2.8rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--bankr-navy);
+    margin-bottom: 16px;
+  }
+
+  .hero-subtitle {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bankr-navy);
+    opacity: 0.55;
+  }
+
+  .hero-subtitle .sep {
+    display: inline-block;
+    margin: 0 10px;
+    opacity: 0.4;
+  }
+
+  .hero-bar {
+    margin-top: 32px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--bankr-navy);
+    width: 80px;
+    opacity: 0.15;
+  }
+
+  /* ===== PAGE CONTENT ===== */
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 56px 48px 80px;
+  }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    margin-bottom: 56px;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  /* ===== TEAM ===== */
+  .team-names {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+
+  .team-names .dot {
+    display: inline-block;
+    margin: 0 14px;
+    color: var(--bankr-purple);
+    font-weight: 400;
+    opacity: 0.5;
+  }
+
+  .team-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    max-width: 700px;
+  }
+
+  /* ===== WHY NOW ===== */
+  .why-now-box {
+    background: var(--bg-section);
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--bankr-orange);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+  }
+
+  .why-now-line {
+    padding: 7px 0;
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .why-now-line .hl-orange {
+    color: var(--bankr-orange);
+    font-weight: 700;
+  }
+
+  .why-now-line .hl-navy {
+    color: var(--bankr-navy);
+    font-weight: 700;
+  }
+
+  .why-now-line .hl-purple {
+    color: var(--bankr-purple);
+    font-weight: 700;
+  }
+
+  /* ===== CARD GRID ===== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  /* ===== SCOPE CARDS ===== */
+  .scope-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  }
+
+  .scope-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+
+  .scope-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .scope-card.orange::before { background: var(--bankr-orange); }
+  .scope-card.orange:hover { border-color: var(--bankr-orange-border); }
+  .scope-card.purple::before { background: var(--bankr-purple); }
+  .scope-card.purple:hover { border-color: var(--bankr-purple-border); }
+  .scope-card.navy::before { background: var(--bankr-navy); }
+  .scope-card.navy:hover { border-color: rgba(17, 24, 39, 0.25); }
+
+  .scope-card .card-tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+
+  .scope-card.orange .card-tag {
+    background: var(--bankr-orange-soft);
+    color: var(--bankr-orange);
+  }
+  .scope-card.purple .card-tag {
+    background: var(--bankr-purple-soft);
+    color: var(--bankr-purple);
+  }
+  .scope-card.navy .card-tag {
+    background: rgba(17, 24, 39, 0.06);
+    color: var(--bankr-navy-soft);
+  }
+
+  .card-hours {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    letter-spacing: -0.03em;
+  }
+
+  .card-hours .unit {
+    font-size: 0.42em;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0;
+    margin-left: 4px;
+  }
+
+  /* ===== SHARED BULLET LIST ===== */
+  .item-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .item-list li {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    padding: 5px 0 5px 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .item-list li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 14px;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+  }
+
+  .scope-card.orange .item-list li::before { background: var(--bankr-orange); opacity: 0.25; }
+  .scope-card.purple .item-list li::before { background: var(--bankr-purple); opacity: 0.25; }
+  .scope-card.navy .item-list li::before { background: var(--bankr-navy); opacity: 0.15; }
+
+  /* ===== TIER CARDS ===== */
+  .tier-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  }
+
+  .tier-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+
+  .tier-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .tier-card.t-orange::before { background: var(--bankr-orange); }
+  .tier-card.t-orange:hover { border-color: var(--bankr-orange-border); }
+  .tier-card.t-purple::before { background: var(--bankr-purple); }
+  .tier-card.t-purple:hover { border-color: var(--bankr-purple-border); }
+  .tier-card.t-gold::before { background: #d97706; }
+  .tier-card.t-gold:hover { border-color: rgba(217, 119, 6, 0.25); }
+
+  .tier-label {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+  }
+
+  .tier-card.t-orange .tier-label {
+    background: var(--bankr-orange-soft);
+    color: var(--bankr-orange);
+  }
+  .tier-card.t-purple .tier-label {
+    background: var(--bankr-purple-soft);
+    color: var(--bankr-purple);
+  }
+  .tier-card.t-gold .tier-label {
+    background: rgba(217, 119, 6, 0.08);
+    color: #b45309;
+  }
+
+  .tier-card .item-list { flex: 1; }
+
+  .tier-card.t-orange .item-list li::before { background: var(--bankr-orange); opacity: 0.25; }
+  .tier-card.t-purple .item-list li::before { background: var(--bankr-purple); opacity: 0.25; }
+  .tier-card.t-gold .item-list li::before { background: #d97706; opacity: 0.25; }
+
+  .tier-tagline {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-light);
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* ===== SETUP BANNER ===== */
+  .setup-banner {
+    background: var(--bankr-navy);
+    border-radius: var(--radius-lg);
+    padding: 26px 34px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .setup-banner .banner-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bankr-yellow);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .setup-banner .banner-pipe {
+    width: 1px;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.15);
+    flex-shrink: 0;
+  }
+
+  .setup-banner .banner-desc {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* ===== TERMS ===== */
+  .terms-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .terms-list li {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    padding: 7px 0 7px 22px;
+    position: relative;
+    line-height: 1.65;
+  }
+
+  .terms-list li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 16px;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--bankr-purple);
+    opacity: 0.3;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .hero-banner { padding: 36px 20px 44px; }
+    .hero-title { font-size: 1.9rem; }
+    .page { padding: 40px 20px 64px; }
+    .team-names { font-size: 1.3rem; }
+    .team-names .dot { margin: 0 10px; }
+    .card-grid { grid-template-columns: 1fr; gap: 16px; }
+    .setup-banner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .setup-banner .banner-pipe {
+      width: 100%;
+      height: 1px;
+    }
+  }
+
+  /* ===== PRINT ===== */
+  @media print {
+    .hero-banner { background: #ede9fe; }
+    .scope-card, .tier-card { box-shadow: none; border-color: #d1d5db; }
+    .setup-banner {
+      background: #1f2937;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO BANNER ===== -->
+<div class="hero-banner">
+  <div class="hero-inner">
+    <div class="hero-logo">
+      <svg width='56' height='50' viewBox='0 0 140 125' fill='none' xmlns='http://www.w3.org/2000/svg'><g clip-path='url(#clip0)'><path d='M140.002 101.562V7.8125C140.002 3.498 136.52 0 132.225 0H7.789C3.494 0 .012 3.498.012 7.8125V117.188C.012 121.502 3.494 125 7.789 125H132.225C136.52 125 140.002 121.502 140.002 117.188V101.562Z' fill='#E9E5D0'/><path d='M73.882 11.719H27.219C18.629 11.719 11.664 18.715 11.664 27.344V74.219C11.664 82.848 18.629 89.844 27.219 89.844H73.882C82.472 89.844 89.436 82.848 89.436 74.219V27.344C89.436 18.715 82.472 11.719 73.882 11.719Z' fill='#FF613D'/><path d='M73.885 58.594H69.996V62.5H73.885V58.594Z' fill='#FFE143'/><path d='M112.769 58.594H108.881V74.219H104.988V78.125H108.881V89.844H112.769V78.125H116.644V74.219H112.769V58.594Z' fill='#111827'/><path d='M128.324 58.594H124.436V66.406H120.551V70.312H124.436V89.844H128.324V70.312H132.209V66.406H128.324V58.594Z' fill='#111827'/><path d='M128.324 11.719H108.875V15.625H128.324V11.719Z' fill='#111827'/><path d='M128.326 27.344H108.879V31.25H128.326V27.344Z' fill='#111827'/><path d='M132.211 19.531H104.988V23.438H132.211V19.531Z' fill='#111827'/><path d='M69.994 62.5H66.106V66.406H69.994V62.5Z' fill='#FFE143'/><path d='M34.998 62.5H31.109V66.406H34.988V70.312H66.107V66.406H34.998V62.5Z' fill='#FFE143'/><path d='M31.107 58.594H27.219V62.5H31.107V58.594Z' fill='#FFE143'/><path d='M42.773 35.156H34.996V50.781H42.773V35.156Z' fill='#FFE143'/><path d='M66.105 35.156H58.328V50.781H66.105V35.156Z' fill='#FFE143'/><path d='M73.882 11.719H27.219C18.629 11.719 11.664 18.715 11.664 27.344V74.219C11.664 82.848 18.629 89.844 27.219 89.844H73.882C82.472 89.844 89.436 82.848 89.436 74.219V27.344C89.436 18.715 82.472 11.719 73.882 11.719ZM85.548 74.219C85.548 80.68 80.314 85.938 73.882 85.938H27.219C20.787 85.938 15.553 80.68 15.553 74.219V27.344C15.553 20.883 20.787 15.625 27.219 15.625H73.882C80.314 15.625 85.548 20.883 85.548 27.344V74.219Z' fill='#111827'/><path d='M27.219 105.469H11.664V109.375H27.219V105.469Z' fill='#111827'/><path d='M139.99 101.562V7.8125C139.99 3.498 136.508 0 132.213 0H7.777C3.482 0 0 3.498 0 7.8125V117.188C0 121.502 3.482 125 7.777 125H132.213C136.508 125 139.99 121.502 139.99 117.188V101.562ZM3.889 7.8125C3.889 5.658 5.633 3.906 7.777 3.906H97.202V97.656H3.889V7.8125ZM136.102 109.375C136.102 111.529 134.358 113.281 132.213 113.281H7.777C5.633 113.281 3.889 111.529 3.889 109.375V101.562H136.102V109.375ZM136.102 97.656H101.098V3.906H132.213C134.358 3.906 136.102 5.658 136.102 7.8125V97.656Z' fill='#111827'/></g><defs><clipPath id='clip0'><rect width='140' height='125' fill='white'/></clipPath></defs></svg>
+    </div>
+    <h1 class="hero-title">Growth &amp; Community<br>Operations Proposal</h1>
+    <div class="hero-subtitle">PREPARED FOR BANKR<span class="sep">·</span>Q2 2026<span class="sep">·</span>CONFIDENTIAL</div>
+    <div class="hero-bar"></div>
+  </div>
+</div>
+
+<!-- ===== PAGE CONTENT ===== -->
+<div class="page">
+
+  <!-- YOUR DEDICATED TEAM -->
+  <section class="section">
+    <div class="section-label">Your Dedicated Team</div>
+    <div class="team-names">Frenchie<span class="dot">·</span>Pro<span class="dot">·</span>Honz</div>
+    <p class="team-desc">We've been embedded with Bankr since early days. We know the product, the community, and the culture. The project has grown — this proposal formalizes our engagement so we can go all-in and help Bankr scale.</p>
+  </section>
+
+  <!-- WHY NOW -->
+  <section class="section">
+    <div class="section-label">Why Now</div>
+    <div class="why-now-box">
+      <div class="why-now-line"><span class="hl-orange">490–555 hrs/mo</span> of work identified — that's 3–4 full-time people</div>
+      <div class="why-now-line"><span class="hl-navy">Founders are stretched thin</span> — every hour on ops is an hour not on product &amp; partnerships</div>
+      <div class="why-now-line"><span class="hl-purple">We're already up to speed</span> — zero onboarding lag, immediate execution</div>
+    </div>
+  </section>
+
+  <!-- SCOPE OVERVIEW -->
+  <section class="section">
+    <div class="section-label">Scope Overview</div>
+    <div class="card-grid">
+
+      <div class="scope-card orange">
+        <div class="card-tag">SEO / Growth Content</div>
+        <div class="card-hours">195–265 <span class="unit">hrs/mo</span></div>
+        <ul class="item-list">
+          <li>Reddit &amp; alternative socials</li>
+          <li>Blog posts, AI forums, SEO writeups</li>
+          <li>Thought leadership &amp; long-form threads</li>
+          <li>Video content &amp; demo reels</li>
+          <li>Dev creator partnerships</li>
+          <li>Production management &amp; reviews</li>
+        </ul>
+      </div>
+
+      <div class="scope-card purple">
+        <div class="card-tag">Discord Ops &amp; Ticketing</div>
+        <div class="card-hours">270–310 <span class="unit">hrs/mo</span></div>
+        <ul class="item-list">
+          <li>Community management &amp; engagement</li>
+          <li>Ticketing support &amp; triage</li>
+          <li>AI Discord assistant setup &amp; maintenance</li>
+          <li>Token launch bot integration</li>
+          <li>Channel structure &amp; updates</li>
+          <li>Security &amp; scam prevention</li>
+        </ul>
+      </div>
+
+      <div class="scope-card navy">
+        <div class="card-tag">Web Security (Optional)</div>
+        <div class="card-hours">2 <span class="unit">hrs/mo ongoing</span></div>
+        <ul class="item-list">
+          <li>Initial firewall &amp; infrastructure review</li>
+          <li>Ongoing threat monitoring</li>
+          <li>Monthly advisory check-ins</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MONTHLY RETAINER -->
+  <section class="section">
+    <div class="section-label">Monthly Retainer</div>
+    <div class="card-grid">
+
+      <div class="tier-card t-orange">
+        <div class="tier-label">Core</div>
+        <ul class="item-list">
+          <li>Full Discord ops (270–310 hrs/mo)</li>
+          <li>Community management &amp; ticketing</li>
+          <li>Bot setup &amp; ongoing maintenance</li>
+          <li>Moderation &amp; scam prevention</li>
+        </ul>
+        <div class="tier-tagline">The engine that keeps Bankr's community running.</div>
+      </div>
+
+      <div class="tier-card t-purple">
+        <div class="tier-label">Growth</div>
+        <ul class="item-list">
+          <li>Everything in Core</li>
+          <li>Full SEO &amp; content program</li>
+          <li>Reddit, socials, thought leadership, video</li>
+          <li>Dev creator series &amp; partnerships</li>
+        </ul>
+        <div class="tier-tagline">Accelerate awareness and user acquisition.</div>
+      </div>
+
+      <div class="tier-card t-gold">
+        <div class="tier-label">Full Scope</div>
+        <ul class="item-list">
+          <li>Everything in Growth</li>
+          <li>Web security review &amp; ongoing advisory</li>
+          <li>Micro-influencer pilot budget included</li>
+          <li>Penetration into new social spaces</li>
+        </ul>
+        <div class="tier-tagline">Maximum coverage — fully delegate growth &amp; community.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ONE-TIME SETUP -->
+  <section class="section">
+    <div class="setup-banner">
+      <div class="banner-label">One-Time Setup &amp; Buildout</div>
+      <div class="banner-pipe"></div>
+      <div class="banner-desc">Discord buildout, bot config, content systems, security audit</div>
+    </div>
+  </section>
+
+  <!-- PROPOSED TERMS -->
+  <section class="section">
+    <div class="section-label">Proposed Terms</div>
+    <ul class="terms-list">
+      <li>3-month initial commitment with 90-day performance review</li>
+      <li>Monthly retainer, invoiced on the 1st, net-15 payment terms</li>
+      <li>Clear KPIs: Discord growth, response times, content cadence, engagement metrics</li>
+      <li>Monthly reporting with transparent deliverable tracking</li>
+      <li>Micro-influencer spend and any paid tools or ads billed separately at cost</li>
+    </ul>
+  </section>
+
+</div>
+
+</body>
+</html>
